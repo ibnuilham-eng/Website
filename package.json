@@ -1,0 +1,21 @@
+{
+  "name": "bem-fast-ub-2027-samasta-aksa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portal Media Informasi Resmi BEM FAST UB 2027 — Kabinet Samasta Aksa",
+  "scripts": {
+    "dev": "npx serve . -l 5500",
+    "format": "npx prettier --write \"**/*.{html,css,js,json,md}\"",
+    "format:check": "npx prettier --check \"**/*.{html,css,js,json,md}\"",
+    "skills:list": "npx skills list",
+    "skills:update": "npx skills update"
+  },
+  "keywords": [
+    "bem-fast-ub",
+    "samasta-aksa",
+    "universitas-brawijaya",
+    "web-portal"
+  ],
+  "author": "Biro Puskominfo BEM FAST UB 2027",
+  "license": "MIT"
+}

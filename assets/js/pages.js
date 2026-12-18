@@ -1280,14 +1280,20 @@
         </div>
       `;
 
-      document.getElementById("admin-login-form")?.addEventListener("submit", (e) => {
+      document.getElementById("admin-login-form")?.addEventListener("submit", async (e) => {
         e.preventDefault();
         const fd = new FormData(e.target);
-        if (window.SamastaAdmin?.login(fd.get("username"), fd.get("password"))) {
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+        const result = window.SamastaAdmin?.loginAsync
+          ? await window.SamastaAdmin.loginAsync(fd.get("username"), fd.get("password"))
+          : { ok: Boolean(window.SamastaAdmin?.login(fd.get("username"), fd.get("password"))) };
+        if (submitBtn) submitBtn.disabled = false;
+        if (result.ok) {
           UI.showToast("Berhasil login sebagai Admin!");
           renderCms();
         } else {
-          renderLoginGate("Username atau password salah. Silakan coba lagi.");
+          renderLoginGate(result.error || "Username atau password salah. Silakan coba lagi.");
         }
       });
     }

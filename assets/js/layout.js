@@ -8,10 +8,10 @@
   if (!D) return;
 
   // Admin Session & Credential Gate (Kelola Isi & Recap Tiket only for Admin)
+  // Kredensial produksi diverifikasi lewat Vercel Serverless API (/api/admin-login) + .env
   const ADMIN_SESSION_KEY = "samasta_admin_auth_v1";
+  const ADMIN_USER_SESSION_KEY = "samasta_admin_user_v1";
   const ADMIN_CRED_KEY = "samasta_admin_cred_v1";
-  const DEFAULT_ADMIN_USER = "adminfast";
-  const DEFAULT_ADMIN_HASH = hashCred("Samasta2027!");
 
   function hashCred(str) {
     let h = 5381;
@@ -22,14 +22,23 @@
     return "h_" + (h >>> 0).toString(16);
   }
 
-  function getAdminCred() {
+  function getLocalAdminCred() {
     try {
       const saved = JSON.parse(localStorage.getItem(ADMIN_CRED_KEY) || "null");
       if (saved && saved.user && saved.hash) return saved;
     } catch {
       // ignore
     }
-    return { user: DEFAULT_ADMIN_USER, hash: DEFAULT_ADMIN_HASH };
+    return null;
+  }
+
+  function saveAdminSession(username) {
+    try {
+      sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
+      if (username) sessionStorage.setItem(ADMIN_USER_SESSION_KEY, String(username));
+    } catch {
+      // ignore
+    }
   }
 
   window.SamastaAdmin = {
@@ -41,39 +50,74 @@
       }
     },
     login(username, password) {
-      const cred = getAdminCred();
-      if (String(username || "").trim() === cred.user && hashCred(password) === cred.hash) {
-        try {
-          sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
-        } catch {
-          // ignore
-        }
+      const cred = getLocalAdminCred();
+      if (cred && String(username || "").trim() === cred.user && hashCred(password) === cred.hash) {
+        saveAdminSession(cred.user);
         return true;
       }
       return false;
     },
+    async loginAsync(username, password) {
+      const cleanUser = String(username || "").trim();
+      const rawPass = String(password || "");
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        try {
+          const resp = await fetch("/api/admin-login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username: cleanUser, password: rawPass })
+          });
+          if (resp.ok) {
+            const data = await resp.json().catch(() => ({}));
+            saveAdminSession(data.username || cleanUser);
+            return { ok: true };
+          }
+          if (resp.status !== 404) {
+            const data = await resp.json().catch(() => ({}));
+            return { ok: false, error: data.error || "Username atau password salah." };
+          }
+        } catch {
+          // Fallback ke kredensial lokal apabila API serverless tidak aktif
+        }
+      }
+      if (this.login(cleanUser, rawPass)) {
+        return { ok: true };
+      }
+      return {
+        ok: false,
+        error: "Username atau password salah, atau jalankan via Vercel agar /api/admin-login (.env) aktif."
+      };
+    },
     logout() {
       try {
         sessionStorage.removeItem(ADMIN_SESSION_KEY);
+        sessionStorage.removeItem(ADMIN_USER_SESSION_KEY);
       } catch {
         // ignore
       }
     },
     updateCredentials(newUser, newPass) {
-      const cred = getAdminCred();
+      const cred = getLocalAdminCred() || { user: this.getUsername(), hash: "" };
       const next = {
         user: String(newUser || cred.user).trim() || cred.user,
         hash: newPass ? hashCred(newPass) : cred.hash
       };
       try {
         localStorage.setItem(ADMIN_CRED_KEY, JSON.stringify(next));
+        saveAdminSession(next.user);
         return true;
       } catch {
         return false;
       }
     },
     getUsername() {
-      return getAdminCred().user;
+      try {
+        const activeUser = sessionStorage.getItem(ADMIN_USER_SESSION_KEY);
+        if (activeUser) return activeUser;
+      } catch {
+        // ignore
+      }
+      return getLocalAdminCred()?.user || "admin";
     }
   };
 
@@ -128,8 +172,12 @@
   }
 
   function getActivePageId() {
-    const file = window.location.pathname.split("/").pop() || "index.html";
-    const match = D.nav.find((item) => item.href === file);
+    const rawFile = window.location.pathname.split("/").pop() || "index.html";
+    const normalized = rawFile.replace(/\.html$/i, "") || "index";
+    const match = D.nav.find((item) => {
+      const hrefNorm = String(item.href || "").replace(/\.html$/i, "");
+      return hrefNorm === normalized;
+    });
     return match ? match.id : "beranda";
   }
 

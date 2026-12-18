@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "esbenp.prettier-vscode",
+    "ritwickdey.LiveServer",
+    "dbaeumer.vscode-eslint",
+    "pranaygp.vscode-css-peek",
+    "formulahendry.auto-rename-tag"
+  ]
+}

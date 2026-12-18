@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build & Cache
+dist/
+build/
+.next/
+.vite/
+.cache/
+.turbo/
+.vercel/
+
+# Environment Variables (JANGAN PERNAH DI-PUSH KE GITHUB!)
+.env
+.env.*
+!.env.example
+
+# Keys & Secrets
+*.pem
+*.key
+*.p12
+secrets/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS, Editor & Temporary Office Lock Files
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+~$*
+assets/~$*
