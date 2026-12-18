@@ -8,13 +8,12 @@ description: Panduan arsitektur, standar kode, sistem desain, dan alur kerja pen
 - **Organisasi**: BEM Fakultas Sains dan Teknologi Peternakan Universitas Brawijaya (FAST UB) 2027 — **Kabinet Samasta Aksa** (`#PorosSinergiAksa`).
 - **Arsitektur**: Multi-page static web app berbasis HTML5 semantik, CSS Design System (`assets/css/styles.css`), dan modular Vanilla JavaScript (`assets/js/data.js`, `layout.js`, `pages.js`) yang kompatibel dibuka langsung via `file://` maupun static hosting (`public_html`, GitHub Pages, Vercel, Cloudflare Pages, Netlify).
 
-## 2. Sistem Desain (Design Tokens)
-Selalu gunakan CSS custom properties dari `assets/css/styles.css` dan **jangan pernah** menaruh warna acak di luar palet resmi logo:
-- **Primary Crimson**: `--crimson-950` (`#3d040c`), `--crimson-800` (`#7f0919`), `--crimson-700` (`#a80d22`), `--crimson-600` (`#c8102e`)
-- **Accent Gold / Champagne**: `--gold-700` (`#8f6b39`), `--gold-500` (`#c9a46b`), `--gold-300` (`#e6d0ac`), `--gold-100` (`#f8f0e2`)
-- **Neutral Surface**: `--bg-ivory` (`#fffdf9`), `--bg-cream` (`#faf4ea`), `--ink-900` (`#1e1314`), `--ink-700` (`#4c3537`)
-- **Tipografi**: Display menggunakan `Playfair Display`, UI & body menggunakan `Plus Jakarta Sans`.
-- **Logo Resmi**: `assets/img/logo-samasta-aksa.png`.
+## 2. Sistem Desain (Stitch Design Tokens)
+Selalu gunakan CSS custom properties dari `assets/css/styles.css` (mengacu pada sistem desain Stitch *Samasta Aksa*) dan **jangan pernah** menaruh warna acak di luar palet resmi:
+- **Core Brand Anchors**: `--brand-crimson` (`#933735`), `--brand-gold` (`#d3be51`), `--brand-navy` (`#2f3c84`), `--cream-canvas` (`#FFF9EE`)
+- **Semantic Surfaces & Borders**: `--light-primary` (`#742020`), `--light-secondary-container` (`#FAE371`), `--light-tertiary` (`#2B3880`), `--light-surface-bright` (`#FFFFFF`), `--light-surface-container-low` (`#FFF0EF`), `--light-on-surface` (`#231918`), `--light-on-surface-variant` (`#564241`), `--light-outline-variant` (`#DCC0BE`)
+- **Tipografi**: Display/Headline/Title/Label menggunakan `Mulish`, Body menggunakan `Instrument Sans`, Metadata/Kode menggunakan `Spline Sans Mono`, dan ikon menggunakan `Material Symbols Outlined`.
+- **Aset Visual Resmi**: `assets/img/logo-samasta-aksa.png`, `assets/img/wordmark-samasta-aksa.png`, dan `assets/img/icon-folder-samasta.png`.
 
 ## 3. Aturan Rekayasa Kode (Engineering Standards)
 1. **Single Source of Truth**: Seluruh data teks, pengurus, kementerian, berita, agenda, dan prestasi wajib berada di `assets/js/data.js`, bukan di-hardcode berulang di file HTML.

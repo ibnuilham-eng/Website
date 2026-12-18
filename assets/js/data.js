@@ -14,6 +14,8 @@ window.SAMASTA_DEFAULT_DATA = {
     heroTitle: "Portal Media Informasi Resmi BEM FAST UB",
     heroDesc: "Pusat informasi dan pelayanan Badan Eksekutif Mahasiswa Fakultas Sains dan Teknologi Peternakan Universitas Brawijaya (Kabinet Samasta Aksa 2027). Akses berita acara, struktur kabinet, lembaga kemahasiswaan, informasi kampus, serta layanan terpadu dalam satu pintu.",
     logoPath: "assets/img/logo-samasta-aksa.png",
+    wordmarkPath: "assets/img/wordmark-samasta-aksa.png",
+    folderIconPath: "assets/img/icon-folder-samasta.png",
     address: "Gedung Sekretariat Bersama LK FAST UB, Jl. Veteran, Kec. Lowokwaru, Kota Malang, Jawa Timur 65145",
     email: "bemfast@ub.ac.id",
     whatsapp: "+62 822-2333-2115",
@@ -57,7 +59,8 @@ window.SAMASTA_DEFAULT_DATA = {
     { label: "Berita Acara", href: "berita.html", id: "berita" },
     { label: "Informasi", href: "informasi.html", id: "informasi" },
     { label: "Layanan", href: "layanan.html", id: "layanan" },
-    { label: "Open Recruitment", href: "recruitment.html", id: "recruitment" }
+    { label: "Open Recruitment", href: "recruitment.html", id: "recruitment" },
+    { label: "Wall of Stars", href: "wall-of-star.html", id: "wall-of-star" }
   ],
 
   stats: [
@@ -71,14 +74,14 @@ window.SAMASTA_DEFAULT_DATA = {
     president: {
       initials: "AR",
       role: "Presiden BEM FAST UB 2027",
-      name: "Aditya Ramadhan Putra",
+      name: "MOCH.DWI PUTRA ",
       prodi: "S1 Peternakan • Angkatan 2024"
     },
     vicePresident: {
       initials: "KN",
       role: "Wakil Presiden BEM FAST UB 2027",
-      name: "Khansa Nabila Az-Zahra",
-      prodi: "S1 Industri Peternakan Cerdas • Angkatan 2024"
+      name: "NAILY SA'IDAH",
+      prodi: "S1 Peternakan • Angkatan 2024"
     },
     philosophyName: "SAMASTA AKSA hadir sebagai representasi dari keberagaman yang dipersatukan oleh satu poros perjuangan. Setiap individu adalah bagian penting yang memiliki peran dan makna tersendiri. Tidak ada langkah yang berdiri sendiri, sebab setiap kontribusi menjadi kekuatan yang saling terhubung dan melengkapi. Dengan menjadikan kebersamaan sebagai fondasi dan tujuan bersama sebagai arah, Samasta Aksa berkomitmen untuk tumbuh, bergerak, dan menciptakan kebermanfaatan melalui satu kesatuan yang utuh. Melalui semangat kebersamaan, kolaborasi, dan rasa memiliki, setiap elemen bergerak bersama, saling menguatkan, serta mengambil bagian dalam proses mewujudkan perubahan.",
     quote: "Tidak ada langkah yang berdiri sendiri! Di Samasta Aksa, setiap ide, suara, dan kontribusi warga Peternakan Brawijaya saling menguatkan demi perubahan yang nyata dan asyik dijalani bareng.",

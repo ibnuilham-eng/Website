@@ -8,87 +8,113 @@
   <link rel="icon" type="image/png" href="assets/img/logo-samasta-aksa.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700;800&family=Shrikhand&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Mulish:wght@700;800&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
   <div id="announcement-bar"></div>
   <header id="site-header"></header>
 
-  <main>
-    <section class="page-banner">
-      <img class="page-banner__watermark" src="assets/img/logo-samasta-aksa.png" alt="" />
-      <div class="container">
-        <div class="breadcrumb"><a href="index.html">Beranda</a> / <span>Profile Kabinet</span></div>
-        <h1 class="page-banner__title">Profile & Filosofi Kabinet Samasta Aksa</h1>
-        <p class="page-banner__desc">Kenali lebih dekat filosofi nama kabinet, visi dan misi, budaya kerja (Humanis, Akuntabel, Disiplin, Inklusif, Responsif), serta makna lambang Samasta Aksa!</p>
+  <main class="page-stack">
+    <!-- Stitch Elevated Intro & Filosofi Nama Card -->
+    <section id="tentang" aria-label="Tentang Kabinet Samasta Aksa" class="stitch-intro-card">
+      <div class="stitch-intro-split">
+        <div style="display:flex;flex-direction:column;gap:0.85rem;">
+          <div class="stitch-badge" style="align-self:flex-start;margin-bottom:0;">
+            <span class="stitch-dot" aria-hidden="true"></span>
+            <span>Profil Kabinet 2027</span>
+          </div>
+          <h1 class="stitch-intro-title">Profile &amp; Filosofi Kabinet Samasta Aksa</h1>
+          <p id="philosophy-name-text" class="stitch-intro-desc"></p>
+        </div>
+
+        <aside class="stitch-emblem-aside" aria-label="Emblem Resmi Kabinet">
+          <img src="assets/img/logo-samasta-aksa.png" alt="Logo Resmi Kabinet Samasta Aksa" style="width:128px;height:128px;object-fit:contain;" />
+          <span style="font-family:var(--font-label);font-size:0.78rem;font-weight:800;color:var(--brand-crimson);text-transform:uppercase;letter-spacing:0.04em;">
+            Emblem Samasta Aksa
+          </span>
+          <small style="font-size:0.78rem;color:var(--light-on-surface-variant);">FAST Universitas Brawijaya</small>
+        </aside>
       </div>
     </section>
 
-    <section class="section" id="tentang">
-      <div class="container grid grid-2" style="align-items:center;">
+    <!-- Stitch Visi & Misi Split -->
+    <section id="visi-misi" aria-label="Visi dan Misi Kabinet">
+      <div id="vision-mission-root"></div>
+    </section>
+
+    <!-- Filosofi Warna & Identitas FAST UB (Stitch 3-Column Color Cards + Real Institutional Facts) -->
+    <section aria-label="Filosofi Warna dan Identitas Kampus" class="card card--elevated-xl" style="gap:1.35rem;">
+      <div>
+        <span class="eyebrow"><span class="stitch-dot"></span> Identitas &amp; Palet Resmi</span>
+        <h2 class="section-title">Filosofi Warna &amp; Rumah Gerak FAST UB</h2>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card card--cream" style="gap:0.45rem;">
+          <div class="color-bar" style="background:var(--brand-crimson);"></div>
+          <h3 class="sub-heading" style="font-size:1.12rem;color:var(--brand-crimson);">Merah Marun (#933735)</h3>
+          <p style="font-size:0.88rem;color:var(--light-on-surface-variant);">
+            Melambangkan keberanian bersikap, keteguhan perjuangan menyuarakan aspirasi, serta semangat kebersamaan mahasiswa.
+          </p>
+        </div>
+
+        <div class="card card--cream" style="gap:0.45rem;">
+          <div class="color-bar" style="background:var(--brand-gold);"></div>
+          <h3 class="sub-heading" style="font-size:1.12rem;color:var(--light-secondary);">Emas Hangat (#d3be51)</h3>
+          <p style="font-size:0.88rem;color:var(--light-on-surface-variant);">
+            Mencerminkan kemuliaan, nilai luhur, pertumbuhan berkelanjutan, dan prestasi yang membawa kebermanfaatan luas.
+          </p>
+        </div>
+
+        <div class="card card--cream" style="gap:0.45rem;">
+          <div class="color-bar" style="background:var(--brand-navy);"></div>
+          <h3 class="sub-heading" style="font-size:1.12rem;color:var(--brand-navy);">Biru Dongker (#2f3c84)</h3>
+          <p style="font-size:0.88rem;color:var(--light-on-surface-variant);">
+            Menegaskan integritas, ketenangan berpikir, kebijaksanaan, serta kesatuan dari keberagaman dalam satu poros gerak.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="pinned-banner">
+          <strong style="display:block;color:var(--brand-navy);margin-bottom:0.2rem;">Fakultas Sains &amp; Teknologi Peternakan UB</strong>
+          <span style="font-size:0.85rem;color:var(--light-on-surface-variant);">S1 Peternakan (Kampus Malang &amp; PSDKU Kediri) dan S1 Industri Peternakan Cerdas.</span>
+        </div>
+        <div class="pinned-banner">
+          <strong style="display:block;color:var(--brand-crimson);margin-bottom:0.2rem;">Tagline Kabinet</strong>
+          <span style="font-size:0.85rem;color:var(--light-on-surface-variant);">Menyatukan yang berbeda, menguatkan yang bersama, untuk Peternakan Brawijaya.</span>
+        </div>
+        <div class="pinned-banner">
+          <strong style="display:block;color:var(--light-secondary);margin-bottom:0.2rem;">Sekretariat Bersama LK</strong>
+          <span style="font-size:0.85rem;color:var(--light-on-surface-variant);">Jl. Veteran, Kec. Lowokwaru, Kota Malang, Jawa Timur 65145.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filosofi Logo Interaktif 1–3 -->
+    <section id="filosofi-logo" aria-label="Filosofi Logo Samasta Aksa" class="card card--elevated-xl">
+      <div class="section-head">
         <div>
-          <span class="eyebrow">Filosofi Nama Kabinet</span>
-          <h2 class="section-title" style="margin-bottom:0.85rem;">Makna <span class="text-gradient">Samasta Aksa</span></h2>
-          <p id="philosophy-name-text" style="color:var(--ink-700);margin-bottom:1.25rem;line-height:1.75;"></p>
-          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-            <span class="chip chip--cobalt">Biru (#2f3c84): Berbeda tapi Satu</span>
-            <span class="chip chip--maroon">Maroon (#933735): Berani & Bersama</span>
-            <span class="chip chip--gold">Emas (#d3be51): Kemuliaan & Karya</span>
-          </div>
-        </div>
-        <div class="card" style="background:var(--gold-50);">
-          <div class="pinned-banner" style="margin-bottom:1rem;">SAMASTA AKSA • FAST UB</div>
-          <div style="display:grid;gap:0.75rem;font-size:0.9rem;color:var(--ink-700);">
-            <div style="padding:0.85rem;border:2px solid var(--cobalt-700);border-radius:14px;background:#fff;">
-              <strong style="color:var(--cobalt-700);">Fakultas Sains & Teknologi Peternakan UB</strong><br />
-              S1 Peternakan (Kampus Malang & PSDKU Kediri) dan S1 Industri Peternakan Cerdas.
-            </div>
-            <div style="padding:0.85rem;border:2px solid var(--maroon-700);border-radius:14px;background:#fff;">
-              <strong style="color:var(--maroon-700);">Tagline Kabinet</strong><br />
-              Menyatukan yang berbeda, menguatkan yang bersama, untuk Peternakan Brawijaya.
-            </div>
-            <div style="padding:0.85rem;border:2px solid var(--gold-500);border-radius:14px;background:#fff;">
-              <strong style="color:var(--gold-900);">Sekretariat Bersama LK</strong><br />
-              Jl. Veteran, Kota Malang, Jawa Timur 65145.
-            </div>
-          </div>
+          <span class="eyebrow"><span class="stitch-dot"></span> Eksplorasi Lambang Resmi</span>
+          <h2 class="section-title">Filosofi Logo Samasta Aksa</h2>
+          <p class="section-subtitle">Klik tombol nomor 1–3 pada ilustrasi logo untuk membaca makna lengkung emas, insan intelektual, dan sayap merah-cream.</p>
         </div>
       </div>
+      <div id="logo-anatomy-root"></div>
     </section>
 
-    <section class="section section--cream" id="filosofi-logo">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">Eksplorasi Lambang Resmi</span>
-            <h2 class="section-title">Filosofi Logo Samasta Aksa</h2>
-            <p class="section-subtitle">Klik tombol nomor 1–3 pada ilustrasi logo untuk membaca makna lengkung emas, insan intelektual, dan sayap merah-cream.</p>
-          </div>
-        </div>
-        <div id="logo-anatomy-root"></div>
-      </div>
-    </section>
-
-    <section class="section" id="visi-misi">
-      <div class="container">
-        <div class="section-head section-head--center">
-          <span class="eyebrow">Arah Gerak 2027</span>
-          <h2 class="section-title">Visi & Misi Kabinet</h2>
-        </div>
-        <div id="vision-mission-root"></div>
-      </div>
-    </section>
-
-    <section class="section section--forest-grid">
-      <div class="container">
-        <div class="section-head section-head--center">
-          <span class="eyebrow">Budaya Kerja</span>
+    <!-- 5 Budaya Kerja Samasta Aksa -->
+    <section aria-label="5 Budaya Kerja Samasta Aksa">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><span class="stitch-dot"></span> Budaya Kerja</span>
           <h2 class="section-title">5 Budaya Kerja Samasta Aksa</h2>
           <p class="section-subtitle">Humanis, Akuntabel, Disiplin, Inklusif, dan Responsif dalam setiap pelayanan dan pergerakan.</p>
         </div>
-        <div class="grid grid-5" id="core-values-root"></div>
       </div>
+      <div class="grid grid-5" id="core-values-root"></div>
     </section>
   </main>
 
