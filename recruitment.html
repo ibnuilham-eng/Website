@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Recruitment — BEM FAST UB 2027 | Kabinet Samasta Aksa</title>
+  <meta name="description" content="Portal Open Recruitment Staf Muda & Magang BEM FAST UB 2027 Kabinet Samasta Aksa." />
+  <link rel="icon" type="image/png" href="assets/img/logo-samasta-aksa.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700;800&family=Shrikhand&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div id="announcement-bar"></div>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <img class="page-banner__watermark" src="assets/img/logo-samasta-aksa.png" alt="" />
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Beranda</a> / <span>Open Recruitment</span></div>
+        <h1 class="page-banner__title">Open Recruitment Kabinet Samasta Aksa 2027</h1>
+        <p class="page-banner__desc">Yuk gabung bareng keluarga besar BEM FAST UB 2027! Pilih kementerian atau biro favoritmu dan berkarya bareng untuk Peternakan Brawijaya!</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid grid-2" style="align-items:start;">
+        <div>
+          <span class="eyebrow">Alur & Linimasa Seleksi</span>
+          <h2 class="section-title" style="font-size:1.9rem;margin-bottom:1.1rem;">5 Langkah Gabung Samasta Aksa</h2>
+          <div class="timeline" id="oprec-timeline"></div>
+        </div>
+
+        <div class="form-panel">
+          <span class="eyebrow">Formulir Registrasi Staf Muda</span>
+          <h2 class="section-title" style="font-size:1.75rem;margin-bottom:0.4rem;">Daftar Sekarang</h2>
+          <p style="font-size:0.89rem;color:var(--ink-700);margin-bottom:1.2rem;">Pastikan link Google Drive CV & portofolio kamu sudah diatur ke akses publik (Anyone with the link) ya!</p>
+
+          <form id="oprec-form" class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="op-nama">Nama Lengkap</label>
+              <input class="form-control" id="op-nama" name="nama" required placeholder="Nama sesuai KTM" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="op-nim">NIM</label>
+              <input class="form-control" id="op-nim" name="nim" required placeholder="NIM aktif UB" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="op-prodi">Program Studi & Kampus</label>
+              <select class="form-control" id="op-prodi" name="prodi" required>
+                <option value="S1 Peternakan (Malang)">S1 Peternakan (Malang)</option>
+                <option value="S1 Industri Peternakan Cerdas">S1 Industri Peternakan Cerdas</option>
+                <option value="S1 Peternakan (PSDKU Kediri)">S1 Peternakan (PSDKU Kediri)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="op-wa">Nomor WhatsApp</label>
+              <input class="form-control" id="op-wa" name="wa" required placeholder="08xxxxxxxxxx" />
+            </div>
+            <div class="form-group form-group--full">
+              <label class="form-label" for="oprec-pilihan-1">Pilihan Kementerian / Biro 1</label>
+              <select class="form-control" id="oprec-pilihan-1" name="pilihan1" required></select>
+            </div>
+            <div class="form-group form-group--full">
+              <label class="form-label" for="oprec-pilihan-2">Pilihan Kementerian / Biro 2</label>
+              <select class="form-control" id="oprec-pilihan-2" name="pilihan2" required></select>
+            </div>
+            <div class="form-group form-group--full">
+              <label class="form-label" for="op-link">Tautan Berkas (CV, KTM, & Portofolio)</label>
+              <input class="form-control" id="op-link" name="berkas" type="url" required placeholder="https://drive.google.com/..." />
+            </div>
+            <div class="form-group form-group--full">
+              <label class="form-label" for="op-motivasi">Ceritain Motivasi Kamu</label>
+              <textarea class="form-control" id="op-motivasi" name="motivasi" rows="3" required placeholder="Apa hal seru yang pengen kamu wujudkan bareng Samasta Aksa?"></textarea>
+            </div>
+            <div class="form-group form-group--full">
+              <button class="btn btn--primary" type="submit">Kirim Pendaftaran Oprec 2027</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--cream">
+      <div class="container" style="max-width:860px;">
+        <div class="section-head section-head--center">
+          <span class="eyebrow">Tanya Jawab</span>
+          <h2 class="section-title">FAQ Open Recruitment</h2>
+        </div>
+        <div class="accordion" id="oprec-faq"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

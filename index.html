@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beranda — BEM FAST UB 2027 | Kabinet Samasta Aksa</title>
+  <meta name="description" content="Media Informasi Resmi BEM Fakultas Sains dan Teknologi Peternakan Universitas Brawijaya (FAST UB) 2027 — Kabinet Samasta Aksa." />
+  <link rel="icon" type="image/png" href="assets/img/logo-samasta-aksa.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700;800&family=Shrikhand&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div id="announcement-bar"></div>
+  <header id="site-header"></header>
+
+  <main>
+    <!-- Hero Section (Desain Beranda.pdf + Elemnt Pendukung.pdf + Callor Pallet.pdf) -->
+    <section class="hero">
+      <div class="hero__grid-bg"></div>
+      <div class="container hero__layout">
+        <div>
+          <div class="hero__pill">
+            <span class="hero__pill-dot"></span>
+            <span>BEM FAST UB 2027 • KABINET SAMASTA AKSA</span>
+          </div>
+
+          <div class="cabinet-wordmark">
+            <div class="cabinet-wordmark__kicker">KABINET</div>
+            <div class="cabinet-wordmark__script-wrap">
+              <div class="cabinet-wordmark__main">Samasta Aksa</div>
+              <span class="cabinet-wordmark__folder" aria-hidden="true">
+                <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
+                  <path d="M4 13C4 10.2386 6.23858 8 9 8H18.5L22.5 13H39C41.7614 13 44 15.2386 44 18V36C44 38.7614 41.7614 40 39 40H9C6.23858 40 4 37.7614 4 35V13Z" fill="#FDE68A" stroke="#2F3C84" stroke-width="2.2"/>
+                  <path d="M4 18C4 16.3431 5.34315 15 7 15H41C42.6569 15 44 16.3431 44 18V35C44 37.7614 41.7614 40 39 40H9C6.23858 40 4 37.7614 4 35V18Z" fill="#FEF08A" stroke="#2F3C84" stroke-width="2.2"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <p class="cabinet-tagline" id="hero-tagline-root">
+            Menyatukan yang <span class="hl-blue">berbeda</span>, menguatkan yang <span class="hl-maroon">bersama</span>, untuk <span class="hl-gold">Peternakan Brawijaya</span>
+          </p>
+
+          <h1 class="hero__title" id="hero-title-root">
+            Portal Media Informasi Resmi BEM FAST UB
+          </h1>
+          <p class="hero__desc" id="hero-desc-root">
+            Pusat informasi dan pelayanan Badan Eksekutif Mahasiswa Fakultas Sains dan Teknologi Peternakan Universitas Brawijaya (Kabinet Samasta Aksa 2027). Akses berita acara, struktur kabinet, lembaga kemahasiswaan, informasi kampus, serta layanan terpadu dalam satu pintu.
+          </p>
+
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="profil.html">Kenali Samasta Aksa →</a>
+            <a class="btn btn--cobalt" href="layanan.html">Layanan, SOP & Tiket</a>
+            <a class="btn btn--gold" href="recruitment.html">Open Recruitment '27</a>
+          </div>
+          <div class="hero__stats" id="hero-stats-root"></div>
+        </div>
+
+        <aside class="emblem-card" aria-label="Identitas Visual Kabinet Samasta Aksa">
+          <div style="display:flex;justify-content:center;margin-bottom:1rem;">
+            <span class="pinned-banner">FAST UB • SAMASTA AKSA 2027</span>
+          </div>
+          <div class="emblem-card__ring">
+            <img class="emblem-card__logo" src="assets/img/logo-samasta-aksa.png" alt="Logo Resmi BEM FAST UB 2027 Kabinet Samasta Aksa" />
+          </div>
+          <div class="emblem-card__tags">
+            <span class="chip chip--maroon">Lengkung Emas</span>
+            <span class="chip chip--cobalt">Insan Intelektual</span>
+            <span class="chip chip--gold">Sayap Kolaborasi</span>
+          </div>
+          <a class="emblem-card__agenda" href="layanan.html#sop-medpart">
+            <div>
+              <small>Layanan Media Partner & SPS</small>
+              <strong>Cek SOP & Buat Nomor Tiket →</strong>
+            </div>
+            <span class="chip chip--maroon">Buka</span>
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Sambutan Pimpinan -->
+    <section class="section">
+      <div class="container" id="sambutan-root"></div>
+    </section>
+
+    <!-- Filosofi Logo Interaktif -->
+    <section class="section section--cream" id="filosofi-beranda">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Bedah Identitas Visual</span>
+            <h2 class="section-title">Filosofi Lambang <span class="text-gradient">Samasta Aksa</span></h2>
+            <p class="section-subtitle">Klik angka 1–3 pada lambang di bawah buat intip makna di balik lengkung emas, insan intelektual, dan sayap merah-cream!</p>
+          </div>
+          <a class="btn btn--outline btn--sm" href="profil.html#visi-misi">Visi, Misi & Budaya Kerja →</a>
+        </div>
+        <div id="logo-anatomy-root"></div>
+      </div>
+    </section>
+
+    <!-- Budaya Kerja (Forest Grid Section) -->
+    <section class="section section--forest-grid">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <span class="eyebrow">5 Budaya Kerja Kabinet</span>
+          <h2 class="section-title">Gaya Gerak <span class="text-gold-gradient">#SamastaAksa2027</span></h2>
+          <p class="section-subtitle">Lima nilai budaya kerja yang bikin gerak organisasi kita tetap seru, hangat, tertib, dan berdampak buat mahasiswa.</p>
+        </div>
+        <div class="grid grid-5" id="core-values-root"></div>
+      </div>
+    </section>
+
+    <!-- Sekilas Struktur -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Struktur Kabinet</span>
+            <h2 class="section-title">13 Elemen BPI, Biro & Kementerian</h2>
+            <p class="section-subtitle">Disusun biar kerja kabinet makin kompak, responsif, dan langsung konek ke Instagram masing-masing!</p>
+          </div>
+          <a class="btn btn--cobalt btn--sm" href="struktur.html">Lihat Organigram & 13 Unit →</a>
+        </div>
+        <div class="grid grid-4" id="home-structure-root"></div>
+      </div>
+    </section>
+
+    <!-- Berita Acara Terbaru -->
+    <section class="section section--sand">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Berita Acara & Dokumentasi</span>
+            <h2 class="section-title">Kabar Seru Terbaru FAST UB</h2>
+            <p class="section-subtitle">Update kegiatan, proker kementerian, dan dokumentasi aksi mahasiswa — bisa kamu edit atau tambah kapan saja!</p>
+          </div>
+          <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+            <a class="btn btn--outline btn--sm" href="berita.html">Semua Berita Acara →</a>
+          </div>
+        </div>
+        <div class="grid grid-3" id="home-news-root"></div>
+      </div>
+    </section>
+
+    <!-- Akses Cepat Portal & Semua Kontak Sosial Media -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <span class="eyebrow">Ekosistem Digital BEM FAST UB</span>
+          <h2 class="section-title">Semua Pintu Portal & Kontak Langsung</h2>
+          <p class="section-subtitle">Mau lapor, cek jadwal, kepoin UKM, atau langsung chat ke media sosial BEM? Tinggal klik di bawah ini!</p>
+        </div>
+
+        <div class="grid grid-4" style="margin-bottom:2rem;">
+          <a class="card" href="layanan.html">
+            <div class="card-icon">📣</div>
+            <h3 class="sub-heading" style="font-size:1.05rem;color:var(--cobalt-900);margin-bottom:0.4rem;">Layanan & SOP Medpart</h3>
+            <p style="font-size:0.86rem;color:var(--ink-700);">Klik Media Partner lihat SOP, buat tiket, langsung diarahkan ke SPS + cek recap!</p>
+          </a>
+          <a class="card" href="informasi.html">
+            <div class="card-icon">📅</div>
+            <h3 class="sub-heading" style="font-size:1.05rem;color:var(--cobalt-900);margin-bottom:0.4rem;">Informasi & Kalender</h3>
+            <p style="font-size:0.86rem;color:var(--ink-700);">Info beasiswa, agenda kegiatan, dan pengumuman yang bisa di-update kapan saja.</p>
+          </a>
+          <a class="card" href="lembaga.html">
+            <div class="card-icon">🏛️</div>
+            <h3 class="sub-heading" style="font-size:1.05rem;color:var(--cobalt-900);margin-bottom:0.4rem;">Direktori Lembaga</h3>
+            <p style="font-size:0.86rem;color:var(--ink-700);">7 UKM, Komunitas Boer Mania, dan DPM langsung konek ke Instagram-nya.</p>
+          </a>
+          <a class="card" href="recruitment.html">
+            <div class="card-icon">🔥</div>
+            <h3 class="sub-heading" style="font-size:1.05rem;color:var(--cobalt-900);margin-bottom:0.4rem;">Open Recruitment</h3>
+            <p style="font-size:0.86rem;color:var(--ink-700);">Linimasa seleksi, pendaftaran staf muda, dan FAQ Kabinet Samasta Aksa 2027.</p>
+          </a>
+        </div>
+
+        <div class="pinned-banner" style="width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+          <div>
+            <strong style="display:block;font-size:1rem;color:var(--cobalt-900);">Kontak Resmi BEM Langsung ke Sosial Media:</strong>
+            <small style="color:var(--ink-700);">Klik salah satu untuk langsung membuka Instagram, TikTok, WhatsApp, YouTube, atau Email!</small>
+          </div>
+          <div class="social-strip" id="home-social-strip"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Call to Action (Forest Grid) -->
+    <section class="section section--forest-grid">
+      <div class="container" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;">
+        <div style="max-width:650px;">
+          <span class="eyebrow">Ayo Gabung & Berkontribusi!</span>
+          <h2 class="section-title">Siap Jadi Bagian dari Kabinet Samasta Aksa 2027?</h2>
+          <p class="section-subtitle">Daftar Open Recruitment staf muda atau ajukan layanan kemahasiswaan & media partner sekarang juga!</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.85rem;">
+          <a class="btn btn--gold" href="recruitment.html">Daftar Oprec Sekarang</a>
+          <a class="btn btn--ghost-light" href="layanan.html">Buat Tiket Layanan</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>
