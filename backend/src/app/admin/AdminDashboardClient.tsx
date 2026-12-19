@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import type {
   AnnouncementItem,
   CalendarEvent,
+  LembagaItem,
   NewsItem,
   OprecApplication,
   PortalContent,
@@ -12,7 +13,7 @@ import type {
   TicketStatus
 } from "@/lib/types";
 
-type TabId = "tiket" | "oprec" | "berita" | "informasi" | "struktur" | "elemen";
+type TabId = "tiket" | "oprec" | "berita" | "informasi" | "struktur" | "lembaga" | "elemen";
 
 interface Props {
   adminUsername: string;
@@ -104,6 +105,21 @@ export default function AdminDashboardClient({
 
   // Ministry editing
   const [selectedMinistryIdx, setSelectedMinistryIdx] = useState(0);
+
+  // Lembaga form & filter
+  const [editingLembagaIdx, setEditingLembagaIdx] = useState<number | null>(null);
+  const [lembagaQuery, setLembagaQuery] = useState("");
+  const [lembagaFilter, setLembagaFilter] = useState("Semua");
+  const [lembagaDraft, setLembagaDraft] = useState<LembagaItem>({
+    code: "",
+    category: "UKM",
+    name: "",
+    focus: "",
+    desc: "",
+    schedule: "",
+    contact: "@",
+    icon: "groups"
+  });
 
   function showToast(message: string) {
     setToast(message);
@@ -428,6 +444,103 @@ export default function AdminDashboardClient({
     });
   }
 
+  // ---------- Lembaga ----------
+  const lembagaCategories = useMemo(() => {
+    return ["Semua", ...Array.from(new Set(content.lembaga.map((l) => l.category)))];
+  }, [content.lembaga]);
+
+  const filteredLembaga = useMemo(() => {
+    const q = lembagaQuery.trim().toLowerCase();
+    return content.lembaga
+      .map((item, idx) => ({ item, idx }))
+      .filter(({ item }) => {
+        if (lembagaFilter !== "Semua" && item.category !== lembagaFilter) return false;
+        if (!q) return true;
+        return [item.code, item.name, item.category, item.focus, item.desc, item.contact].some(
+          (v) =>
+            String(v ?? "")
+              .toLowerCase()
+              .includes(q)
+        );
+      });
+  }, [content.lembaga, lembagaFilter, lembagaQuery]);
+
+  function resetLembagaForm() {
+    setEditingLembagaIdx(null);
+    setLembagaDraft({
+      code: "",
+      category: "UKM",
+      name: "",
+      focus: "",
+      desc: "",
+      schedule: "",
+      contact: "@",
+      icon: "groups"
+    });
+  }
+
+  function startEditLembaga(idx: number) {
+    const item = content.lembaga[idx];
+    if (!item) return;
+    setEditingLembagaIdx(idx);
+    setLembagaDraft({
+      code: item.code ?? "",
+      category: item.category ?? "UKM",
+      name: item.name ?? "",
+      focus: item.focus ?? "",
+      desc: item.desc ?? "",
+      schedule: item.schedule ?? "",
+      contact: item.contact ?? "",
+      icon: item.icon ?? "groups"
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  async function handleSaveLembaga(e: FormEvent) {
+    e.preventDefault();
+    const record: LembagaItem = {
+      code: lembagaDraft.code.trim().toUpperCase(),
+      category: lembagaDraft.category.trim() || "UKM",
+      name: lembagaDraft.name.trim(),
+      focus: lembagaDraft.focus.trim(),
+      desc: lembagaDraft.desc.trim(),
+      schedule: lembagaDraft.schedule.trim(),
+      contact: lembagaDraft.contact.trim(),
+      icon: lembagaDraft.icon || "groups"
+    };
+    const next = [...content.lembaga];
+    if (editingLembagaIdx !== null) {
+      next[editingLembagaIdx] = record;
+    } else {
+      next.push(record);
+    }
+    await saveContentPatch(
+      { lembaga: next },
+      editingLembagaIdx !== null
+        ? `Lembaga ${record.name} berhasil diperbarui.`
+        : `Lembaga ${record.name} berhasil ditambahkan.`
+    );
+    resetLembagaForm();
+  }
+
+  async function handleDeleteLembaga(idx: number) {
+    const target = content.lembaga[idx];
+    if (!target) return;
+    if (!window.confirm(`Hapus lembaga "${target.name}" dari tampilan website?`)) return;
+    const next = content.lembaga.filter((_, i) => i !== idx);
+    await saveContentPatch({ lembaga: next }, `Lembaga ${target.name} dihapus.`);
+    if (editingLembagaIdx === idx) resetLembagaForm();
+  }
+
+  async function handleMoveLembaga(idx: number, direction: -1 | 1) {
+    const targetIdx = idx + direction;
+    if (targetIdx < 0 || targetIdx >= content.lembaga.length) return;
+    const next = [...content.lembaga];
+    const [moved] = next.splice(idx, 1);
+    next.splice(targetIdx, 0, moved);
+    await saveContentPatch({ lembaga: next }, "Urutan lembaga diperbarui.");
+  }
+
   async function handleResetDefault() {
     if (!window.confirm("Kembalikan seluruh konten portal ke data default Samasta Aksa 2027?")) return;
     setBusy(true);
@@ -449,6 +562,7 @@ export default function AdminDashboardClient({
     { id: "berita", label: "Berita Acara", icon: "newspaper", count: content.news.length },
     { id: "informasi", label: "Informasi & Kalender", icon: "calendar_month" },
     { id: "struktur", label: "Struktur 13 Unit", icon: "account_tree", count: content.ministries.length },
+    { id: "lembaga", label: "Lembaga & UKM", icon: "groups", count: content.lembaga.length },
     { id: "elemen", label: "Elemen & Backup", icon: "settings" }
   ];
 
@@ -1275,7 +1389,245 @@ export default function AdminDashboardClient({
           </section>
         )}
 
-        {/* TAB 6: ELEMEN & BACKUP */}
+        {/* TAB 6: LEMBAGA & UKM */}
+        {activeTab === "lembaga" && (
+          <section>
+            <div className="panel-card">
+              <div className="panel-head">
+                <div>
+                  <h1 className="panel-title">
+                    {editingLembagaIdx !== null
+                      ? `Edit Lembaga: ${content.lembaga[editingLembagaIdx]?.name ?? ""}`
+                      : "Tambah Lembaga / UKM / Komunitas Baru"}
+                  </h1>
+                  <p className="panel-subtitle">
+                    Perubahan otomatis tersinkronisasi ke halaman <strong>lembaga.html</strong> di
+                    frontend.
+                  </p>
+                </div>
+                {editingLembagaIdx !== null && (
+                  <button
+                    className="btn btn-outline btn-sm"
+                    type="button"
+                    onClick={resetLembagaForm}
+                  >
+                    Batal Edit
+                  </button>
+                )}
+              </div>
+
+              <form onSubmit={handleSaveLembaga}>
+                <div className="form-grid">
+                  <div className="field">
+                    <label>Nama Lembaga / UKM</label>
+                    <input
+                      className="input"
+                      required
+                      placeholder="Contoh: Teater Cowboy"
+                      value={lembagaDraft.name}
+                      onChange={(e) => setLembagaDraft((p) => ({ ...p, name: e.target.value }))}
+                    />
+                  </div>
+                  <div className="field">
+                    <label>Kode Singkat</label>
+                    <input
+                      className="input"
+                      required
+                      maxLength={10}
+                      placeholder="Contoh: TC / KIM / DPM"
+                      value={lembagaDraft.code}
+                      onChange={(e) => setLembagaDraft((p) => ({ ...p, code: e.target.value }))}
+                    />
+                  </div>
+                  <div className="field">
+                    <label>Kategori</label>
+                    <input
+                      className="input"
+                      list="lembaga-category-options"
+                      required
+                      placeholder="UKM / Komunitas / Legislatif"
+                      value={lembagaDraft.category}
+                      onChange={(e) => setLembagaDraft((p) => ({ ...p, category: e.target.value }))}
+                    />
+                    <datalist id="lembaga-category-options">
+                      <option value="UKM" />
+                      <option value="Komunitas" />
+                      <option value="Legislatif" />
+                      <option value="LSO" />
+                    </datalist>
+                  </div>
+                  <div className="field">
+                    <label>Ikon Tampilan (Material Symbol)</label>
+                    <select
+                      className="select"
+                      value={lembagaDraft.icon ?? "groups"}
+                      onChange={(e) => setLembagaDraft((p) => ({ ...p, icon: e.target.value }))}
+                    >
+                      <option value="groups">Komunitas / Umum (groups)</option>
+                      <option value="gavel">Legislatif / DPM (gavel)</option>
+                      <option value="science">Ilmiah / Riset (science)</option>
+                      <option value="storefront">Wirausaha / Bisnis (storefront)</option>
+                      <option value="music_note">Musik / Seni Suara (music_note)</option>
+                      <option value="sports_soccer">Olahraga (sports_soccer)</option>
+                      <option value="translate">Bahasa / Global (translate)</option>
+                      <option value="newspaper">Pers / Jurnalistik (newspaper)</option>
+                      <option value="theater_comedy">Teater / Panggung (theater_comedy)</option>
+                      <option value="campaign">Suporter / Aksi (campaign)</option>
+                    </select>
+                  </div>
+                  <div className="field">
+                    <label>Bidang Fokus</label>
+                    <input
+                      className="input"
+                      required
+                      placeholder="Contoh: Seni Peran, Dramaturgi & Budaya Nusantara"
+                      value={lembagaDraft.focus}
+                      onChange={(e) => setLembagaDraft((p) => ({ ...p, focus: e.target.value }))}
+                    />
+                  </div>
+                  <div className="field">
+                    <label>Kontak Instagram</label>
+                    <input
+                      className="input"
+                      required
+                      placeholder="Contoh: @bemfastub"
+                      value={lembagaDraft.contact}
+                      onChange={(e) => setLembagaDraft((p) => ({ ...p, contact: e.target.value }))}
+                    />
+                  </div>
+                </div>
+
+                <div className="field">
+                  <label>Jadwal / Rutinitas Kegiatan</label>
+                  <input
+                    className="input"
+                    required
+                    placeholder="Contoh: Latihan Rutin • Kamis Sore"
+                    value={lembagaDraft.schedule}
+                    onChange={(e) => setLembagaDraft((p) => ({ ...p, schedule: e.target.value }))}
+                  />
+                </div>
+
+                <div className="field">
+                  <label>Deskripsi Lembaga</label>
+                  <textarea
+                    className="textarea"
+                    required
+                    placeholder="Jelaskan profil singkat, kegiatan utama, dan peran lembaga..."
+                    value={lembagaDraft.desc}
+                    onChange={(e) => setLembagaDraft((p) => ({ ...p, desc: e.target.value }))}
+                  />
+                </div>
+
+                <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap" }}>
+                  <button className="btn btn-primary" type="submit" disabled={busy}>
+                    {editingLembagaIdx !== null ? "Simpan Perubahan Lembaga" : "Tambah Lembaga"}
+                  </button>
+                  {editingLembagaIdx !== null && (
+                    <button
+                      className="btn btn-outline"
+                      type="button"
+                      onClick={resetLembagaForm}
+                    >
+                      Batal
+                    </button>
+                  )}
+                </div>
+              </form>
+            </div>
+
+            <div className="panel-card">
+              <div className="panel-head">
+                <div>
+                  <h2 className="panel-title">Daftar Lembaga Aktif ({content.lembaga.length})</h2>
+                  <p className="panel-subtitle">
+                    Atur urutan tampil di website dengan tombol naik/turun, atau edit &amp; hapus
+                    kapan saja.
+                  </p>
+                </div>
+              </div>
+
+              <div className="toolbar">
+                <input
+                  className="input"
+                  type="search"
+                  placeholder="Cari nama, kode, bidang fokus, atau Instagram..."
+                  value={lembagaQuery}
+                  onChange={(e) => setLembagaQuery(e.target.value)}
+                />
+                <select
+                  className="select"
+                  value={lembagaFilter}
+                  onChange={(e) => setLembagaFilter(e.target.value)}
+                >
+                  {lembagaCategories.map((cat) => (
+                    <option key={cat} value={cat}>
+                      {cat === "Semua" ? "Semua Kategori" : cat}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {filteredLembaga.length === 0 ? (
+                <div className="empty-state">Tidak ada lembaga yang sesuai filter.</div>
+              ) : (
+                <div className="item-list">
+                  {filteredLembaga.map(({ item, idx }) => (
+                    <div className="item-row" key={`${item.code}-${idx}`}>
+                      <div className="item-row-body">
+                        <div className="item-row-title">
+                          {idx + 1}. {item.name} ({item.code})
+                        </div>
+                        <div className="item-row-meta">
+                          <strong>{item.category}</strong> • {item.focus} • {item.contact}
+                        </div>
+                        <div className="item-row-meta" style={{ marginTop: "0.2rem" }}>
+                          {item.schedule}
+                        </div>
+                      </div>
+                      <div className="item-row-actions">
+                        <button
+                          className="btn btn-outline btn-sm"
+                          type="button"
+                          title="Geser ke atas"
+                          disabled={busy || idx === 0}
+                          onClick={() => handleMoveLembaga(idx, -1)}
+                        >
+                          ↑
+                        </button>
+                        <button
+                          className="btn btn-outline btn-sm"
+                          type="button"
+                          title="Geser ke bawah"
+                          disabled={busy || idx === content.lembaga.length - 1}
+                          onClick={() => handleMoveLembaga(idx, 1)}
+                        >
+                          ↓
+                        </button>
+                        <button
+                          className="btn btn-outline btn-sm"
+                          type="button"
+                          onClick={() => startEditLembaga(idx)}
+                        >
+                          Edit
+                        </button>
+                        <button
+                          className="btn btn-danger btn-sm"
+                          type="button"
+                          onClick={() => handleDeleteLembaga(idx)}
+                        >
+                          Hapus
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
+        {/* TAB 7: ELEMEN & BACKUP */}
         {activeTab === "elemen" && (
           <section className="panel-card">
             <div className="panel-head">

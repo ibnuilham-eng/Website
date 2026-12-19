@@ -482,6 +482,7 @@
   }
 
   // 6. Lembaga Page
+  let activeLembagaCat = "Semua";
   function initLembagaPage() {
     const filterEl = document.getElementById("lembaga-filters");
     const gridEl = document.getElementById("lembaga-grid");
@@ -501,12 +502,19 @@
 
     const list = D().lembaga || [];
     const cats = ["Semua", ...new Set(list.map((l) => l.category))];
+    if (!cats.includes(activeLembagaCat)) activeLembagaCat = "Semua";
+
     const render = (cat) => {
+      activeLembagaCat = cat;
       const filtered = cat === "Semua" ? list : list.filter((l) => l.category === cat);
+      if (!filtered.length) {
+        gridEl.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;"><strong>Belum ada lembaga pada kategori ini.</strong></div>`;
+        return;
+      }
       gridEl.innerHTML = filtered
         .map((l) => {
           const igUrl = UI.igWebUrl(l.contact);
-          const matIcon = iconMap[l.code] || "groups";
+          const matIcon = l.icon || iconMap[l.code] || "groups";
           return `
           <article class="card" style="justify-content:space-between;gap:1rem;">
             <div style="display:flex;flex-direction:column;gap:0.45rem;">
@@ -514,7 +522,7 @@
                 <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--brand-crimson);text-transform:uppercase;">
                   ${UI.escapeHtml(l.category)} • ${UI.escapeHtml(l.code)}
                 </span>
-                <span class="material-symbols-outlined" style="color:var(--brand-navy);font-size:1.35rem;" aria-hidden="true">${matIcon}</span>
+                <span class="material-symbols-outlined" style="color:var(--brand-navy);font-size:1.35rem;" aria-hidden="true">${UI.escapeHtml(matIcon)}</span>
               </div>
               <h3 class="sub-heading" style="font-size:1.15rem;color:var(--brand-navy);">${UI.escapeHtml(l.name)}</h3>
               <small style="color:var(--brand-crimson);font-weight:700;font-size:0.8rem;">${UI.escapeHtml(l.focus)}</small>
@@ -533,8 +541,8 @@
         .join("");
     };
 
-    createFilterBar(filterEl, cats, "Semua", render);
-    render("Semua");
+    createFilterBar(filterEl, cats, activeLembagaCat, render);
+    render(activeLembagaCat);
   }
 
   // 7. Berita Acara Page

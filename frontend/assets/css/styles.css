@@ -830,12 +830,20 @@ main {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: var(--container-content);
-  background: var(--light-surface-bright);
+  max-width: 1180px;
+  background:
+    radial-gradient(
+      ellipse 56% 46% at 50% 42%,
+      rgba(250, 227, 113, 0.24) 0%,
+      rgba(255, 240, 239, 0.45) 48%,
+      rgba(255, 255, 255, 0) 76%
+    ),
+    var(--light-surface-bright);
   border: 1px solid var(--light-outline-variant);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-hero);
-  padding: clamp(1.5rem, 3.6vw, 3.25rem);
+  padding: clamp(1.35rem, 3vw, 2.65rem);
+  overflow: hidden;
 }
 
 .hero-centerpiece__top {
@@ -844,20 +852,291 @@ main {
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.35rem;
 }
 
 .hero-centerpiece__tagline {
   font-family: var(--font-headline);
-  font-size: clamp(1.12rem, 2vw, 1.45rem);
+  font-size: clamp(1.06rem, 1.85vw, 1.38rem);
   font-weight: 700;
   line-height: 1.32;
   color: var(--brand-navy);
-  max-width: 24ch;
+  max-width: 26ch;
   text-align: right;
 }
 
-/* Vertical "KABINET" + Custom Retro Swash "Samasta Aksa" Wordmark */
+/* ==========================================================================
+   6B. 3D GLB Centerpiece ("Samasta Aksa") + OrbitImages Spatial Stage
+   ========================================================================== */
+.hero-orbit-showcase {
+  position: relative;
+  width: 100%;
+  margin-block: 0.25rem 0.9rem;
+}
+
+.hero-orbit-stage-mount {
+  position: relative;
+  width: 100%;
+  min-height: 250px;
+}
+
+.orbit-container {
+  position: relative;
+  margin-left: auto;
+  margin-right: auto;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.orbit-container[data-draggable] {
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+}
+
+.orbit-container[data-dragging],
+.orbit-container[data-dragging] * {
+  cursor: grabbing;
+}
+
+.orbit-path-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.orbit-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform, opacity;
+}
+
+.orbit-container[data-intro] .orbit-item {
+  opacity: 0;
+}
+
+.orbit-item[data-clickable] {
+  cursor: pointer;
+}
+
+.orbit-item-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--orbit-radius, 18%);
+  border: 2.5px solid var(--light-surface-bright);
+  background: var(--cream-canvas);
+  box-shadow:
+    0 calc(var(--orbit-shadow, 0.34) * 18px) calc(var(--orbit-shadow, 0.34) * 38px)
+      rgba(35, 25, 24, calc(var(--orbit-shadow, 0.34) * 0.44)),
+    0 0 0 1px rgba(220, 192, 190, 0.72);
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.25s ease-out,
+    box-shadow 0.25s ease-out;
+}
+
+.orbit-item:hover .orbit-item-inner,
+.orbit-item:focus-visible .orbit-item-inner {
+  transform: scale(var(--orbit-hover-scale, 1.1));
+  border-color: var(--light-secondary-container);
+}
+
+.orbit-item:focus-visible {
+  outline: none;
+}
+
+.orbit-item:focus-visible .orbit-item-inner {
+  outline: 2px solid var(--brand-navy);
+  outline-offset: 3px;
+}
+
+.orbit-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.orbit-item-badge {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(35, 25, 24, 0.74);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--light-surface-bright);
+  font-family: var(--font-label);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.22s ease-out,
+    transform 0.22s ease-out;
+  pointer-events: none;
+}
+
+.orbit-item:hover .orbit-item-badge,
+.orbit-item:focus-visible .orbit-item-badge {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.orbit-center-content {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.orbit-center-content > * {
+  pointer-events: auto;
+}
+
+.hero-3d-centerpiece {
+  position: relative;
+  width: min(58%, 560px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+}
+
+.hero-3d-kicker {
+  display: inline-block;
+  font-family: var(--font-headline);
+  font-size: clamp(0.86rem, 1.55vw, 1.28rem);
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--brand-navy);
+  margin-bottom: 0;
+  position: absolute;
+  top: -0.4em;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  padding-left: 0.24em;
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+}
+
+.hero-3d-canvas-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2.15 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-glb-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+  filter: drop-shadow(0 14px 24px rgba(116, 32, 32, 0.22));
+  opacity: 0;
+  transition: opacity 0.35s ease-out;
+}
+
+.hero-glb-canvas.is-ready {
+  opacity: 1;
+}
+
+.hero-glb-canvas:active {
+  cursor: grabbing;
+}
+
+.hero-wordmark-fallback {
+  position: absolute;
+  inset: 6% 4%;
+  width: 92%;
+  height: 88%;
+  margin: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(147, 55, 53, 0.16));
+  pointer-events: none;
+}
+
+/* Live Orbit Spotlight Caption Strip */
+.hero-orbit-caption {
+  margin-top: 0.45rem;
+  padding: 0.52rem 0.75rem 0.52rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 249, 238, 0.88);
+  border: 1px solid var(--light-outline-variant);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.hero-orbit-caption__main {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.hero-orbit-caption__title {
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-900);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-orbit-caption__link {
+  font-family: var(--font-label);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--brand-crimson);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.hero-orbit-caption__link:hover {
+  text-decoration: underline;
+}
+
+.hero-orbit-caption__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--light-on-surface-variant);
+  white-space: nowrap;
+}
+
+/* Legacy Fallback Wordmark Lockup */
 .hero-wordmark-lockup {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -1959,6 +2238,19 @@ main {
     text-align: left;
     max-width: 100%;
   }
+  .hero-orbit-stage-mount {
+    min-height: 205px;
+  }
+  .hero-3d-centerpiece {
+    width: min(64%, 400px);
+  }
+  .hero-orbit-caption {
+    border-radius: var(--radius-md);
+    padding: 0.6rem 0.75rem;
+  }
+  .hero-orbit-caption__hint {
+    display: none;
+  }
   .hero-wordmark-lockup {
     grid-template-columns: 1fr;
     gap: 0.35rem;
@@ -1977,6 +2269,17 @@ main {
 }
 
 @media (max-width: 600px) {
+  .hero-orbit-stage-mount {
+    min-height: 175px;
+  }
+  .hero-3d-centerpiece {
+    width: min(68%, 310px);
+  }
+  .hero-3d-kicker {
+    font-size: 0.76rem;
+    letter-spacing: 0.2em;
+    margin-bottom: -0.2rem;
+  }
   .grid-5,
   .grid-4,
   .form-grid,
@@ -2007,5 +2310,89 @@ main {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+
+/* ==========================================================================
+   14. Full-Screen Hero (Logo 3D + Orbit + Tagline) dengan Latar Grid Buram
+   ========================================================================== */
+.stitch-hero-stage--full {
+  position: relative;
+  height: calc(100svh - 96px);
+  min-height: 520px;
+  padding: 0.5rem clamp(1rem, 3vw, 2.5rem) 1rem;
+  isolation: isolate;
+}
+
+.stitch-hero-stage--full::before,
+.stitch-hero-stage--full::after {
+  display: none;
+}
+
+.hero-bg-blur {
+  position: absolute;
+  inset: -24px;
+  z-index: 0;
+  background: url("../img/hero-bg-grid.jpg") center 60% / cover no-repeat;
+  filter: blur(3px) saturate(0.6);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.hero-bg-blur::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 60% 55% at 50% 52%,
+    rgba(255, 249, 238, 0.85) 0%,
+    rgba(255, 249, 238, 0.35) 60%,
+    rgba(255, 249, 238, 0.7) 100%
+  );
+}
+
+.stitch-hero-stage--full .hero-centerpiece-card {
+  max-width: 1440px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  overflow: visible;
+}
+
+.stitch-hero-stage--full .hero-orbit-showcase {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.stitch-hero-stage--full .hero-orbit-stage-mount {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.stitch-hero-stage--full .orbit-container {
+  height: 100%;
+}
+
+.stitch-hero-stage--full .hero-orbit-caption {
+  align-self: center;
+  max-width: 860px;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .stitch-hero-stage--full {
+    height: auto;
+    min-height: calc(100svh - 84px);
+  }
+  .stitch-hero-stage--full .hero-orbit-stage-mount {
+    min-height: 58vh;
   }
 }

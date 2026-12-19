@@ -10,15 +10,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Mulish:wght@700;800&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=2027.5" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=2027.8" />
 </head>
 <body>
-  <div id="announcement-bar"></div>
+  <div id="announcement-bar" hidden></div>
   <header id="site-header"></header>
 
   <main id="beranda">
-    <!-- Stitch Signature Hero Showcase Stage -->
-    <section aria-label="Beranda Kabinet Samasta Aksa" class="stitch-hero-stage">
+    <!-- Stitch Signature Hero Showcase Stage: 3D Samasta Aksa GLB + Spatial Photo Orbit -->
+    <section aria-label="Beranda Kabinet Samasta Aksa" class="stitch-hero-stage stitch-hero-stage--full">
+      <div class="hero-bg-blur" aria-hidden="true"></div>
       <div class="hero-centerpiece-card">
         <!-- Top Row: Badge Left + Tagline Right -->
         <div class="hero-centerpiece__top">
@@ -32,13 +33,26 @@
           </p>
         </div>
 
-        <!-- Dead-Center Wordmark Lockup ("KABINET" vertical + Samasta Aksa custom retro swash wordmark) -->
-        <div class="hero-wordmark-lockup">
-          <span class="hero-wordmark-kicker">KABINET</span>
-          <img class="hero-wordmark-img" src="assets/img/wordmark-samasta-aksa.png" alt="Samasta Aksa" />
-          <div aria-hidden="true"></div>
+        <!-- 3D Samasta Aksa GLB Sculpture Surrounded by Interactive 3D Photo Orbit -->
+        <div class="hero-orbit-showcase">
+          <div id="hero-orbit-stage" class="hero-orbit-stage-mount">
+            <!-- Progressive / No-JS Fallback before Orbit & WebGL mount -->
+            <div class="hero-wordmark-lockup">
+              <span class="hero-wordmark-kicker">KABINET</span>
+              <img class="hero-wordmark-img" src="assets/img/wordmark-samasta-aksa.png" alt="Samasta Aksa" />
+              <div aria-hidden="true"></div>
+            </div>
+          </div>
+
+
         </div>
 
+      </div>
+    </section>
+
+    <div class="page-stack" style="padding-top:0.5rem;">
+      <!-- Ringkasan Portal (dipindah dari hero agar hero tampil satu layar penuh) -->
+      <section aria-label="Ringkasan Portal" class="card card--elevated-xl">
         <!-- Synchronized Real Hero Title, Description & Live Stats -->
         <div class="hero-editorial-band">
           <div>
@@ -68,10 +82,8 @@
             <a class="btn btn--gold" href="recruitment.html">Open Recruitment '27</a>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <div class="page-stack" style="padding-top:0.5rem;">
       <!-- Stitch Quick Portal Highlights (with Official 3D Folder Icon + Real Portal Destinations) -->
       <section aria-label="Akses Cepat Portal">
         <div class="grid grid-4">
@@ -221,8 +233,9 @@
   </main>
 
   <footer id="site-footer"></footer>
-  <script src="assets/js/data.js?v=2027.6"></script>
+  <script src="assets/js/data.js?v=2027.8"></script>
   <script src="assets/js/layout.js?v=2027.5"></script>
   <script src="assets/js/pages.js?v=2027.5"></script>
+  <script src="assets/js/orbit-hero.js?v=2027.8"></script>
 </body>
 </html>

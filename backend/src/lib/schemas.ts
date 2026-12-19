@@ -55,6 +55,7 @@ export const UpdateContentSchema = z.object({
   meta: z.record(z.unknown()).optional(),
   ticker: z.record(z.unknown()).optional(),
   stats: z.array(z.object({ value: z.string().max(40), label: z.string().max(120) })).optional(),
+  heroOrbit: z.record(z.unknown()).optional(),
   leadership: z.record(z.unknown()).optional(),
   visionMission: z.record(z.unknown()).optional(),
   ministries: z.array(z.record(z.unknown())).optional(),

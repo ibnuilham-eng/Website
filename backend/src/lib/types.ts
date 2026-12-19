@@ -100,6 +100,7 @@ export interface LembagaItem {
   desc: string;
   schedule: string;
   contact: string;
+  icon?: string;
 }
 
 export interface SopStep {
@@ -169,11 +170,34 @@ export interface WallOfStarItem {
   year: string;
 }
 
+export interface HeroOrbitImageItem {
+  src: string;
+  tag?: string;
+  title?: string;
+  alt?: string;
+  href?: string;
+}
+
+export interface HeroOrbitConfig {
+  kicker?: string;
+  modelPath?: string;
+  shape?: string;
+  radiusX?: number;
+  radiusY?: number;
+  rotation?: number;
+  duration?: number;
+  itemSize?: number;
+  depth?: number;
+  showPath?: boolean;
+  images: HeroOrbitImageItem[];
+}
+
 export interface PortalContent {
   meta: PortalMeta;
   ticker: TickerConfig;
   nav: NavItem[];
   stats: StatItem[];
+  heroOrbit?: HeroOrbitConfig;
   leadership: LeadershipConfig;
   logoAnatomy: LogoAnatomyItem[];
   visionMission: VisionMissionConfig;

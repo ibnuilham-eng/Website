@@ -70,6 +70,77 @@ window.SAMASTA_DEFAULT_DATA = {
     { value: "1.850+", label: "Warga FAST UB" }
   ],
 
+  heroOrbit: {
+    kicker: "KABINET",
+    modelPath: "assets/models/samasta-aksa.glb",
+    shape: "ellipse",
+    radiusX: 590,
+    radiusY: 188,
+    rotation: -15,
+    duration: 42,
+    itemSize: 98,
+    depth: 0.62,
+    showPath: true,
+    images: [
+      {
+        src: "assets/img/orbit/orbit-1.jpg",
+        tag: "Advokesma",
+        title: "Dialog Kandang 2027: Forum Aspirasi Mahasiswa & Dekanat FAST UB",
+        alt: "Mahasiswa FAST UB berdiskusi dalam forum aspirasi Dialog Kandang 2027",
+        href: "berita.html"
+      },
+      {
+        src: "assets/img/orbit/orbit-2.jpg",
+        tag: "Rispen",
+        title: "Inovasi Smart Animal Industry & Riset Nutrisi Sapi Perah",
+        alt: "Mahasiswa FAST UB menguji sensor IoT peternakan cerdas di kandang riset",
+        href: "wall-of-star.html"
+      },
+      {
+        src: "assets/img/orbit/orbit-3.jpg",
+        tag: "Sosling",
+        title: "Boer Village Project: Pembuatan Pakan Silase Bersama Peternak Mitra",
+        alt: "Kolaborasi mahasiswa FAST UB dan peternak desa membuat pakan silase",
+        href: "berita.html"
+      },
+      {
+        src: "assets/img/orbit/orbit-4.jpg",
+        tag: "Samasta Aksa",
+        title: "Sinergi 13 Elemen BPI, Biro & Kementerian Kabinet Samasta Aksa",
+        alt: "Diskusi kolaboratif pengurus BEM FAST UB Kabinet Samasta Aksa",
+        href: "struktur.html"
+      },
+      {
+        src: "assets/img/orbit/orbit-5.jpg",
+        tag: "Klinik PKM",
+        title: "Laboratorium Bioteknologi & Pengolahan Hasil Ternak FAST UB",
+        alt: "Riset laboratorium mahasiswa Fakultas Sains dan Teknologi Peternakan UB",
+        href: "informasi.html"
+      },
+      {
+        src: "assets/img/orbit/orbit-6.jpg",
+        tag: "Senora",
+        title: "Pentas Apresiasi Seni, Musik Kampus & Budaya Mahasiswa FAST",
+        alt: "Penampilan musik akustik dan budaya mahasiswa FAST UB di plaza kampus",
+        href: "lembaga.html"
+      },
+      {
+        src: "assets/img/orbit/orbit-7.jpg",
+        tag: "Ekraf",
+        title: "FAST Smart Farm Expo & Inkubasi Produk Olahan Ternak Mahasiswa",
+        alt: "Bazar kewirausahaan produk susu dan yogurt mahasiswa FAST UB",
+        href: "layanan.html"
+      },
+      {
+        src: "assets/img/orbit/orbit-8.jpg",
+        tag: "Solidaritas",
+        title: "Semangat Sportivitas Kontingen Atlet & Suporter Warga FAST UB",
+        alt: "Selebrasi sportivitas atlet mahasiswa dan suporter FAST UB",
+        href: "wall-of-star.html"
+      }
+    ]
+  },
+
   leadership: {
     president: {
       initials: "AR",
