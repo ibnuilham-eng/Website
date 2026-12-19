@@ -27,6 +27,9 @@ secrets/
 npm-debug.log*
 pnpm-debug.log*
 
+# Backend runtime data (tiket mahasiswa & pendaftar oprec - sensitif!)
+backend/data/*.json
+
 # OS, Editor & Temporary Office Lock Files
 .DS_Store
 Thumbs.db
@@ -34,3 +37,4 @@ Thumbs.db
 .idea/
 ~$*
 assets/~$*
+frontend/assets/~$*

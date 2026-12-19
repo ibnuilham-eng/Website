@@ -1,14 +1,17 @@
 {
   "name": "bem-fast-ub-2027-samasta-aksa",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Portal Media Informasi Resmi BEM FAST UB 2027 — Kabinet Samasta Aksa",
+  "description": "Portal Media Informasi (frontend) & Admin Panel/API Terisolasi (backend) BEM FAST UB 2027 — Kabinet Samasta Aksa",
   "scripts": {
-    "dev": "npx serve . -l 5500",
-    "format": "npx prettier --write \"**/*.{html,css,js,json,md}\"",
-    "format:check": "npx prettier --check \"**/*.{html,css,js,json,md}\"",
-    "skills:list": "npx skills list",
-    "skills:update": "npx skills update"
+    "dev:frontend": "npm.cmd --prefix frontend run dev",
+    "dev:backend": "npm.cmd --prefix backend run dev",
+    "build:backend": "npm.cmd --prefix backend run build",
+    "typecheck:backend": "npm.cmd --prefix backend run typecheck",
+    "format": "npx.cmd prettier --write \"frontend/**/*.{html,css,js,json}\"",
+    "format:check": "npx.cmd prettier --check \"frontend/**/*.{html,css,js,json}\"",
+    "skills:list": "npx.cmd skills list",
+    "skills:update": "npx.cmd skills update"
   },
   "keywords": [
     "bem-fast-ub",

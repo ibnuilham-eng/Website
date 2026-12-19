@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wall of Stars — BEM FAST UB 2027 | Kabinet Samasta Aksa</title>
+  <meta name="description" content="Database talenta dan apresiasi prestasi mahasiswa Fakultas Sains dan Teknologi Peternakan Universitas Brawijaya." />
+  <link rel="icon" type="image/png" href="assets/img/logo-samasta-aksa.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Mulish:wght@700;800&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=2027.5" />
+</head>
+<body>
+  <div id="announcement-bar"></div>
+  <header id="site-header"></header>
+
+  <main class="page-stack">
+    <!-- Stitch Wall of Stars Intro Card -->
+    <section aria-label="Apresiasi dan Prestasi Mahasiswa" class="stitch-intro-card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;">
+        <div>
+          <div class="stitch-badge stitch-badge--gold">
+            <span class="material-symbols-outlined" style="font-size:1.05rem;color:var(--brand-crimson);" aria-hidden="true">workspace_premium</span>
+            <span>Wall of Stars 2027</span>
+          </div>
+          <h1 class="stitch-intro-title">Apresiasi Prestasi &amp; Talenta Mahasiswa FAST UB</h1>
+          <p class="stitch-intro-desc">
+            Ruang penghargaan resmi BEM FAST UB 2027 bagi mahasiswa Fakultas Sains dan Teknologi Peternakan yang mengukir prestasi riset, wirausaha, olahraga, seni, dan kepemimpinan di tingkat universitas, nasional, hingga internasional.
+          </p>
+        </div>
+        <button class="btn btn--primary btn--sm" type="button" id="submit-star-btn">
+          <span class="material-symbols-outlined" style="font-size:1rem;" aria-hidden="true">add_circle</span>
+          <span>Ajukan Prestasi Mahasiswa</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Stitch Filters & Gallery Grid -->
+    <section aria-label="Galeri Prestasi Mahasiswa">
+      <div style="margin-bottom:1.15rem;">
+        <small style="display:block;font-family:var(--font-label);font-weight:800;font-size:0.76rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--brand-navy);margin-bottom:0.45rem;">
+          Saring Bidang Prestasi
+        </small>
+        <div class="tabs" id="star-filters" style="margin-bottom:0.85rem;"></div>
+        <small style="display:block;font-family:var(--font-label);font-weight:800;font-size:0.76rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--brand-navy);margin-bottom:0.45rem;">
+          Saring Tingkat Kejuaraan
+        </small>
+        <div class="tabs" id="star-tier"></div>
+      </div>
+
+      <div class="grid grid-3" id="star-grid"></div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="assets/js/data.js?v=2027.6"></script>
+  <script src="assets/js/layout.js?v=2027.5"></script>
+  <script src="assets/js/pages.js?v=2027.5"></script>
+</body>
+</html>

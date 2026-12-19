@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Informasi — BEM FAST UB 2027 | Kabinet Samasta Aksa</title>
+  <meta name="description" content="Papan informasi mahasiswa, beasiswa, akademik, arsip layanan, dan kalender kegiatan BEM FAST UB 2027." />
+  <link rel="icon" type="image/png" href="assets/img/logo-samasta-aksa.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Mulish:wght@700;800&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=2027.5" />
+</head>
+<body>
+  <div id="announcement-bar"></div>
+  <header id="site-header"></header>
+
+  <main class="page-stack">
+    <!-- Stitch Page Header + Arsip Folder Highlight -->
+    <section aria-label="Pusat Informasi Mahasiswa" class="stitch-intro-card">
+      <div class="stitch-intro-split">
+        <div style="display:flex;flex-direction:column;gap:0.85rem;">
+          <div class="stitch-badge" style="align-self:flex-start;margin-bottom:0;">
+            <span class="stitch-dot" aria-hidden="true"></span>
+            <span>Pusat Informasi &amp; Arsip</span>
+          </div>
+          <h1 class="stitch-intro-title">Papan Informasi, Beasiswa, dan Kalender 2027</h1>
+          <p class="stitch-intro-desc">
+            Papan informasi terpadu BEM FAST UB 2027 untuk pengumuman beasiswa, pelayanan media partner, rekrutmen pengurus, serta kalender agenda kegiatan mahasiswa.
+          </p>
+        </div>
+
+        <aside class="stitch-emblem-aside" aria-label="Folder Publik">
+          <img src="assets/img/icon-folder-samasta.png" alt="Ikon Folder Arsip Dokumen Publik Samasta Aksa" style="width:92px;height:92px;object-fit:contain;" />
+          <span class="sub-heading" style="font-size:1rem;">Akses Terbuka</span>
+          <small style="font-size:0.8rem;color:var(--light-on-surface-variant);">SOP, SPS &amp; Agenda Kabinet</small>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Pengumuman Mahasiswa Terkini -->
+    <section aria-label="Papan Pengumuman Mahasiswa">
+      <div class="tabs" id="ann-filters"></div>
+      <div class="grid grid-2" id="ann-grid"></div>
+    </section>
+
+    <!-- Stitch Split: Dokumen/Tautan Publik + Kalender Agenda -->
+    <section id="kalender-agenda" aria-label="Dokumen Publik dan Kalender Kegiatan" class="grid grid-2" style="align-items:start;">
+      <!-- Arsip & Tautan Resmi -->
+      <div class="card card--elevated-xl" style="gap:1rem;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+          <h2 class="section-title" style="font-size:1.45rem;">Panduan &amp; Akses Cepat Publik</h2>
+          <span class="material-symbols-outlined" style="font-size:1.6rem;color:var(--brand-crimson);" aria-hidden="true">folder_open</span>
+        </div>
+        <p style="font-size:0.9rem;color:var(--light-on-surface-variant);">
+          Akses cepat standar operasional pelayanan, spreadsheet pengajuan layanan (SPS), dan kanal kemahasiswaan Kabinet Samasta Aksa.
+        </p>
+
+        <ul style="display:flex;flex-direction:column;gap:0.65rem;">
+          <li style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;border-radius:var(--radius-md);background:var(--cream-canvas);border:1px solid var(--light-outline-variant);padding:0.85rem 1rem;">
+            <div style="display:flex;align-items:center;gap:0.65rem;">
+              <span class="material-symbols-outlined" style="color:var(--brand-crimson);" aria-hidden="true">description</span>
+              <div>
+                <strong style="display:block;font-family:var(--font-title);font-size:0.94rem;color:var(--light-on-surface);">SOP &amp; Ketentuan Revisi Media Partner</strong>
+                <small style="font-family:var(--font-mono);font-size:0.72rem;color:var(--light-on-surface-variant);">Biro KOMINFO • Jam Operasional 08.00–21.00 WIB</small>
+              </div>
+            </div>
+            <a href="layanan.html#sop-medpart" style="font-family:var(--font-label);font-size:0.78rem;font-weight:800;color:var(--brand-navy);">Buka →</a>
+          </li>
+
+          <li style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;border-radius:var(--radius-md);background:var(--cream-canvas);border:1px solid var(--light-outline-variant);padding:0.85rem 1rem;">
+            <div style="display:flex;align-items:center;gap:0.65rem;">
+              <span class="material-symbols-outlined" style="color:var(--brand-crimson);" aria-hidden="true">table_view</span>
+              <div>
+                <strong style="display:block;font-family:var(--font-title);font-size:0.94rem;color:var(--light-on-surface);">SPS (Spreadsheet Pengajuan Layanan)</strong>
+                <small style="font-family:var(--font-mono);font-size:0.72rem;color:var(--light-on-surface-variant);">Google Sheets Resmi • Wajib diisi setelah tiket</small>
+              </div>
+            </div>
+            <a href="https://docs.google.com/spreadsheets/d/1MZ6HX5jzflGkqWycmQdNLDgXiJmYWdWB/edit?usp=sharing&ouid=113997454653720067565&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-label);font-size:0.78rem;font-weight:800;color:var(--brand-navy);">SPS ↗</a>
+          </li>
+
+          <li style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;border-radius:var(--radius-md);background:var(--cream-canvas);border:1px solid var(--light-outline-variant);padding:0.85rem 1rem;">
+            <div style="display:flex;align-items:center;gap:0.65rem;">
+              <span class="material-symbols-outlined" style="color:var(--brand-crimson);" aria-hidden="true">support_agent</span>
+              <div>
+                <strong style="display:block;font-family:var(--font-title);font-size:0.94rem;color:var(--light-on-surface);">Kanal Lapor FAST, Advokasi UKT &amp; Ruang Aman</strong>
+                <small style="font-family:var(--font-mono);font-size:0.72rem;color:var(--light-on-surface-variant);">Kementerian Advokesma &amp; Kementerian P3</small>
+              </div>
+            </div>
+            <a href="layanan.html#form-layanan" style="font-family:var(--font-label);font-size:0.78rem;font-weight:800;color:var(--brand-navy);">Tiket →</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Kalender Agenda Kabinet 2027 -->
+      <div class="card card--elevated-xl" style="gap:0.9rem;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+          <h2 class="section-title" style="font-size:1.45rem;">Kalender Agenda Kabinet 2027</h2>
+          <span class="material-symbols-outlined" style="font-size:1.6rem;color:var(--brand-crimson);" aria-hidden="true">calendar_month</span>
+        </div>
+        <p style="font-size:0.9rem;color:var(--light-on-surface-variant);">
+          Saring per bulan untuk memantau agenda kegiatan di Fakultas Sains dan Teknologi Peternakan UB.
+        </p>
+        <div class="tabs" id="calendar-month-filters" style="margin-bottom:0.35rem;"></div>
+        <div style="display:grid;gap:0.65rem;" id="calendar-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="assets/js/data.js?v=2027.6"></script>
+  <script src="assets/js/layout.js?v=2027.5"></script>
+  <script src="assets/js/pages.js?v=2027.5"></script>
+</body>
+</html>

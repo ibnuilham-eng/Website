@@ -1,0 +1,9 @@
+{
+  "name": "bem-fast-ub-2027-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Public Static Frontend — BEM FAST UB 2027 (Kabinet Samasta Aksa)",
+  "scripts": {
+    "dev": "npx serve . -l 5500"
+  }
+}
